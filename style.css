@@ -159,7 +159,22 @@ button {
   float: right;
   font-size: 24px;
   cursor: pointer;
+  color: white;                /* white X */
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent black circle */
+  border-radius: 50%;          /* makes it circular */
+  width: 36px;                 /* circle width */
+  height: 36px;                /* circle height */
+  text-align: center;          /* centers the X inside the circle */
+  line-height: 36px;           /* vertical centering */
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s;
 }
+
+.close-btn:hover {
+  background: rgba(0, 0, 0, 0.8); /* darker on hover */
+  color: #ffcccb;                 /* optional light red X on hover */
+}
+
 .btn-row {
   display: flex;
   justify-content: space-around;
