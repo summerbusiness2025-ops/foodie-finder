@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipie Recommender 🍳</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+  <h1>🍴 Foodie Finder</h1>
+  <div class="credits">by <strong>Daivik Chhaya</strong></div>
+  <nav>
+    <button class="active" data-tab="search">Search</button>
+    <button data-tab="categories">Categories</button>
+    <button data-tab="favorites">Favorites</button>
+  </nav>
+</header>
+
+    <!-- Search Tab -->
+    <section id="search" class="tab active">
+      <h2>Search Recipes by Ingredient</h2>
+      <input type="text" id="ingredient" placeholder="e.g. chicken, rice" />
+      <button id="searchBtn">Search</button>
+      <div id="results"></div>
+    </section>
+
+    <!-- Categories Tab -->
+    <section id="categories" class="tab">
+      <h2>Recipe Categories</h2>
+      <div id="category-list"></div>
+      <div id="category-results"></div>
+    </section>
+
+    <!-- Favorites Tab -->
+    <section id="favorites" class="tab">
+      <h2>Your Favorite Recipes ❤️</h2>
+      <div id="fav-list"></div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
