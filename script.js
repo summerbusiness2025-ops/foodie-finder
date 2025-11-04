@@ -66,6 +66,16 @@ async function viewRecipe(mealId) {
   const data = await response.json();
   const meal = data.meals[0];
 
+  // Collect ingredients + measurements dynamically
+  let ingredients = "";
+  for (let i = 1; i <= 20; i++) {
+    const ingredient = meal[`strIngredient${i}`];
+    const measure = meal[`strMeasure${i}`];
+    if (ingredient && ingredient.trim() !== "") {
+      ingredients += `<li>${measure ? measure : ""} ${ingredient}</li>`;
+    }
+  }
+
   const modal = document.createElement("div");
   modal.classList.add("modal");
   modal.innerHTML = `
@@ -74,6 +84,8 @@ async function viewRecipe(mealId) {
       <h2>${meal.strMeal}</h2>
       <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
       <h3>Category: ${meal.strCategory}</h3>
+      <h4>Ingredients:</h4>
+      <ul>${ingredients}</ul>
       <h4>Instructions:</h4>
       <p>${meal.strInstructions.replace(/\r\n/g, "<br>")}</p>
     </div>
@@ -131,6 +143,7 @@ function loadFavorites() {
     )
     .join("");
 }
+
 // ===================== RECIPE CATEGORIES =====================
 async function loadCategories() {
   const categoryContainer = document.getElementById("category-list");
