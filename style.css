@@ -41,8 +41,8 @@ nav {
 
 nav button {
   background: white;
-  color: #ff7043;
-  border: none;
+  color: #ff7f50;
+  border-style: dotted;
   padding: 10px 20px;
   margin: 5px;
   border-radius: 5px;
@@ -50,9 +50,20 @@ nav button {
   font-weight: bold;
   transition: background 0.2s;
 }
-
+.button {
+  background: white;
+  color: #ff7f50;
+  border-radius: 10px;
+  font-style: italic;
+  border-style: dotted;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
 nav button:hover {
-  background: #ffe0b2;
+  background: #ff7f50;
 }
 
 nav button.active {
